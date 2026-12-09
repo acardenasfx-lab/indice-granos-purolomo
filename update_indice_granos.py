@@ -27,10 +27,10 @@ import subprocess
 import urllib.parse
 import xml.etree.ElementTree as ET
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "data")
-XML_DIR = os.path.join(DATA_DIR, "wasde_xml")
-DIST_DIR = os.path.join(BASE_DIR, "dist")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "data") if os.path.isdir(os.path.join(BASE_DIR, "data")) else BASE_DIR
+XML_DIR = os.path.join(DATA_DIR, "wasde_xml") if os.path.isdir(os.path.join(DATA_DIR, "wasde_xml")) else BASE_DIR
+DIST_DIR = os.path.join(BASE_DIR, "dist") if os.path.isdir(os.path.join(BASE_DIR, "dist")) else BASE_DIR
 TEMPLATE_PATH = os.path.join(BASE_DIR, "template.html")
 ART_OUT = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5d20689e-1a30-4e63-9065-abbd8b239969/indice_compuesto_granos.html"
 
