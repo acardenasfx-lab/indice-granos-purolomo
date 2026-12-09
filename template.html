@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Índice Compuesto de Granos — WASDE · Técnico · Estacional · AC v2.6</title>
+<meta name="description" content="Índice compuesto fundamental (WASDE), técnico (MA40 + RSI) y estacional para maíz, soya, harina, aceite y trigo, integrado con AC · Cobertura Granos v2.6. Alberto Cárdenas, CMT.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --color-fg:#232833; --color-fg-muted:#6C6760; --color-bg:#F6F4F0; --color-panel:#FFFFFF; --color-border-line:#E4E1DC;
+ --color-ok:#1F7A4D; --color-warn:#D4A017; --color-bad:#B6243B;
+ --font-sans:"Montserrat",system-ui,-apple-system,sans-serif; --font-serif:"Merriweather",Georgia,serif; --font-mono:"Roboto Mono",ui-monospace,SFMono-Regular,monospace;
+ --fs-cap:12px; --fs-body:14px; --fs-head:16px; --fs-title:30px; --fw-med:600;
+ --gap-xs:6px; --gap-sm:10px; --gap-md:14px; --gap-lg:20px; --pad-md:14px; --pad-lg:20px; --rad:10px;
+ --axis:#B9B4AC; --grid:#EEEBE6; --ref:#9A948B; --txt2:#6C6760;
+ --pop-bg:#FFFFFF; --pop-bd:#E4E1DC; --pop-sh:0 6px 24px rgba(35,47,71,.14);
+ --s1:#232F47; --s2:#C41230; --s3:#D4A017; --s4:#5B8DB8;
+}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){
+  --color-fg:#ECEAE6; --color-fg-muted:#A8A39B; --color-bg:#12161F; --color-panel:#1B2130; --color-border-line:#2C3446;
+  --color-ok:#4CB782; --color-bad:#E5596F; --axis:#55607A; --grid:#252C3C; --ref:#7C869C;
+  --txt2:#A8A39B; --pop-bg:#222A3B; --pop-bd:#36405A; --s1:#9DB4E0; --s2:#F0566E;
+ }
+}
+:root[data-theme="dark"]{
+ --color-fg:#ECEAE6; --color-fg-muted:#A8A39B; --color-bg:#12161F; --color-panel:#1B2130; --color-border-line:#2C3446;
+ --color-ok:#4CB782; --color-bad:#E5596F; --axis:#55607A; --grid:#252C3C; --ref:#7C869C;
+ --txt2:#A8A39B; --pop-bg:#222A3B; --pop-bd:#36405A; --s1:#9DB4E0; --s2:#F0566E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;}
+.ig-wrap{max-width:1200px;margin:0 auto;padding:26px 20px 48px}
+.ig{display:flex;flex-direction:column;gap:var(--gap-lg);font-variant-numeric:tabular-nums;}
+.ig-headrow{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;}
+.ig-title{font-family:var(--font-serif);font-weight:400;font-size:var(--fs-title);margin:0;line-height:1.2;}
+.ig-sub{color:var(--color-fg-muted);font-size:var(--fs-cap);margin:4px 0 0 0;}
+.ig-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.ig-btn{font:inherit;font-size:var(--fs-cap);font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer;transition:opacity .15s,border-color .15s;}
+.ig-btn:hover{border-color:var(--s1);}
+.ig-btn[aria-pressed="true"]{background:var(--s1);color:var(--color-bg);border-color:var(--s1);}
+.ig-lead{margin:0;font-size:var(--fs-body);line-height:1.65;background:var(--color-panel);border:1px solid var(--color-border-line);border-left:4px solid var(--s2);border-radius:var(--rad);padding:12px 16px;}
+.ig-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--gap-md);align-items:end}
+.ig-sliders label{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-cap);color:var(--color-fg-muted)}
+.ig-sliders b{color:var(--color-fg);font-family:var(--font-mono)}
+.ig-sliders input{width:100%;accent-color:var(--s2)}
+.ig-tabs{display:flex;flex-wrap:wrap;gap:var(--gap-xs);}
+.ig-tab{font:inherit;font-size:var(--fs-body);padding:6px 14px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer;}
+.ig-tab[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg);}
+.ig-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--rad);padding:var(--pad-lg);}
+.ig-cardhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;}
+.ig-h2{font-size:var(--fs-head);font-weight:var(--fw-med);margin:0;}
+.ig-note{color:var(--color-fg-muted);font-size:var(--fs-cap);margin:0 0 var(--gap-sm) 0;line-height:1.5;}
+.ig-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--gap-sm);}
+.ig-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--rad);padding:var(--pad-md);display:flex;flex-direction:column;gap:3px;min-height:94px;}
+.ig-kpi-l{color:var(--color-fg-muted);font-size:var(--fs-cap);}
+.ig-kpi-v{font-family:var(--font-serif);font-weight:400;font-size:26px;line-height:1.15;}
+.ig-kpi-s{color:var(--color-fg-muted);font-size:var(--fs-cap);line-height:1.35;}
+.ig-acbar{background:var(--color-panel);border:1px solid var(--color-border-line);border-left:4px solid var(--s1);border-radius:var(--rad);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:var(--fs-cap);}
+.ig-acbar strong{color:var(--color-fg);}
+.ig-pos{color:var(--color-ok);} .ig-neg{color:var(--color-bad);} .ig-neu{color:var(--color-fg-muted);} .ig-warn{color:var(--color-warn);}
+.ig-chart{position:relative;min-height:280px;width:100%;}
+.ig-chart.sm{min-height:230px;}
+.ig-chart svg{display:block;width:100%;height:auto;overflow:visible;}
+.ig-chart svg text{fill:var(--txt2);font-size:12px;font-family:var(--font-mono);}
+.ig-tip{position:absolute;pointer-events:none;background:var(--pop-bg);border:1px solid var(--pop-bd);box-shadow:var(--pop-sh);border-radius:var(--rad);padding:8px 10px;font-size:var(--fs-cap);line-height:1.5;white-space:nowrap;z-index:10;opacity:0;transition:opacity .08s;}
+.ig-tip b{font-weight:600;color:var(--color-fg);}
+.ig-legend{display:flex;flex-wrap:wrap;gap:var(--gap-md);font-size:var(--fs-cap);color:var(--color-fg-muted);margin-bottom:6px;}
+.ig-sw{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px;}
+.ig-tablewrap{overflow-x:auto;}
+.ig-table{width:100%;border-collapse:collapse;font-size:var(--fs-body);}
+.ig-table th{text-align:right;font-weight:600;color:var(--color-fg-muted);font-size:var(--fs-cap);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap;}
+.ig-table td{text-align:right;padding:8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap;}
+.ig-table th:first-child,.ig-table td:first-child,.ig-table th:nth-child(3),.ig-table td:nth-child(3),.ig-table th:last-child,.ig-table td:last-child{text-align:left;}
+.ig-table tbody tr{cursor:pointer;}
+.ig-table tbody tr:hover td{background:var(--color-bg);}
+.ig-table tbody tr[aria-selected="true"] td{background:var(--color-bg);font-weight:500;}
+.ig-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--fs-cap);border:1px solid currentColor;font-weight:500;}
+.ig-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--gap-lg);}
+.ig details{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--rad);padding:14px 18px;}
+.ig details summary{cursor:pointer;font-weight:600;font-size:var(--fs-body);}
+.ig details p,.ig details li{color:var(--color-fg-muted);font-size:var(--fs-cap);line-height:1.65;}
+.ig-foot{color:var(--color-fg-muted);font-size:var(--fs-cap);margin-top:4px;line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="ig-wrap">
+<div class="ig" id="indice-granos">
+
+  <header class="ig-headrow">
+    <div>
+      <h1 class="ig-title">Índice Compuesto de Granos</h1>
+      <p class="ig-sub">Fundamental WASDE · Técnico MA40 + RSI · Estacional — escala −100 (muy bajista) a +100 (muy alcista) · Integrado con AC v2.6 · Alberto Cárdenas, CMT.</p>
+    </div>
+    <div class="ig-actions">
+      <button type="button" class="ig-btn" id="btn-unit" aria-pressed="false" title="Alternar precios CBOT nativos o USD/TM">Precios: CBOT</button>
+      <button type="button" class="ig-btn" id="btn-export" title="Descargar panorama actual en CSV">Exportar CSV</button>
+      <button type="button" class="ig-btn" id="btn-theme" title="Cambiar modo claro / oscuro">Tema</button>
+    </div>
+  </header>
+
+  <p class="ig-lead" id="lectura">—</p>
+
+  <section class="ig-card" id="pesos">
+    <div class="ig-cardhead">
+      <h2 class="ig-h2">Pesos del índice</h2>
+      <button type="button" class="ig-btn" id="reset">Restablecer 50 / 35 / 15</button>
+    </div>
+    <p class="ig-note">Mueve los pesos y tanto el índice como la tabla de auditoría predictiva (retornos 1M y 3M) se recalculan al instante para los 5 productos.</p>
+    <div class="ig-sliders">
+      <label>Fundamental WASDE <b id="pf">50%</b><input type="range" id="wf" min="0" max="100" value="50"></label>
+      <label>Técnico MA40 + RSI <b id="pt">35%</b><input type="range" id="wt" min="0" max="100" value="35"></label>
+      <label>Estacional <b id="pe">15%</b><input type="range" id="we" min="0" max="100" value="15"></label>
+    </div>
+  </section>
+
+  <section class="ig-card" id="panorama">
+    <div class="ig-cardhead">
+      <h2 class="ig-h2">Panorama: lectura actual y perfil sugerido de cobertura</h2>
+      <span class="ig-note" id="pan-meta" style="margin:0">—</span>
+    </div>
+    <p class="ig-note">Último cierre CBOT y último WASDE oficial publicado. Toca cualquier fila para inspeccionar el detalle completo del producto.</p>
+    <div class="ig-tablewrap">
+      <table class="ig-table">
+        <thead><tr>
+          <th>Producto</th>
+          <th>Índice</th>
+          <th>Régimen</th>
+          <th>Fund.</th>
+          <th>Téc.</th>
+          <th>Estac.</th>
+          <th>S/U EE.UU.</th>
+          <th>RSI sem.</th>
+          <th id="th-precio">Precio</th>
+          <th>COT (P3a)</th>
+          <th>Curva M1−M3</th>
+          <th>Perfil AC v2.6</th>
+        </tr></thead>
+        <tbody id="tb-panorama"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <nav class="ig-tabs" id="productos" aria-label="Producto">
+    <button class="ig-tab" type="button" data-prod="maiz" aria-pressed="true">Maíz · ZC</button>
+    <button class="ig-tab" type="button" data-prod="soya" aria-pressed="false">Soya · ZS</button>
+    <button class="ig-tab" type="button" data-prod="harina" aria-pressed="false">Harina de soya · ZM</button>
+    <button class="ig-tab" type="button" data-prod="aceite" aria-pressed="false">Aceite de soya · ZL</button>
+    <button class="ig-tab" type="button" data-prod="trigo" aria-pressed="false">Trigo · ZW</button>
+  </nav>
+
+  <div class="ig-kpis" id="kpis"></div>
+
+  <div class="ig-acbar" id="ac-bridge-bar">—</div>
+
+  <section class="ig-card">
+    <h2 class="ig-h2">Índice vs precio front-month (mensual, 2020 → hoy)</h2>
+    <p class="ig-note">Barras: índice compuesto (verde alcista, rojo bajista). Línea: precio front-month. Triángulos: precio a más de 2 desviaciones de su MA40 semanal (▲ sobreventa · ▼ sobrecompra).</p>
+    <div class="ig-chart" id="chart-indice"></div>
+  </section>
+
+  <div class="ig-grid2">
+    <section class="ig-card">
+      <h2 class="ig-h2">Componentes del índice</h2>
+      <p class="ig-note">Cada bloque en escala −100 a +100 antes de ponderar.</p>
+      <div class="ig-chart sm" id="chart-comp"></div>
+    </section>
+    <section class="ig-card">
+      <h2 class="ig-h2">Desglose del fundamental WASDE</h2>
+      <p class="ig-note">Nivel S/U vs historia (35%), cambio vs campaña ant. (25%), revisión WASDE (25%), balance mundial (15%). Positivo = balance apretado.</p>
+      <div class="ig-chart sm" id="chart-fund"></div>
+    </section>
+  </div>
+
+  <section class="ig-card">
+    <h2 class="ig-h2">Técnico semanal: precio, MA40 y RSI(14)</h2>
+    <p class="ig-note">Precio arriba de la MA40 con pendiente positiva = tendencia alcista; abajo con pendiente negativa = bajista. RSI con bandas 70 / 50 / 30.</p>
+    <div class="ig-chart" id="chart-semanal-top"></div>
+    <div class="ig-chart sm" id="chart-semanal-bot" style="min-height:145px;margin-top:6px;"></div>
+  </section>
+
+  <div class="ig-grid2">
+    <section class="ig-card">
+      <h2 class="ig-h2">Inventarios / uso por reporte WASDE (2010 → hoy)</h2>
+      <p class="ig-note">Campaña proyectada de cada reporte oficial USDA. EE.UU. y mundo (para harina y aceite, mundo = soya en grano).</p>
+      <div class="ig-chart sm" id="chart-balance"></div>
+    </section>
+    <section class="ig-card">
+      <h2 class="ig-h2">Estacionalidad: retorno promedio por mes (2000 → hoy)</h2>
+      <p class="ig-note">Barra resaltada: el mes siguiente, que es el que pondera el bloque estacional.</p>
+      <div class="ig-chart sm" id="chart-estac"></div>
+    </section>
+  </div>
+
+  <div class="ig-grid2">
+    <section class="ig-card">
+      <div class="ig-cardhead">
+        <h2 class="ig-h2">Posicionamiento de Fondos (CFTC COT · Managed Money)</h2>
+        <span id="cot-badge" class="ig-pill ig-neu">—</span>
+      </div>
+      <p class="ig-note" id="cot-note">Posición neta de fondos especulativos (contratos, 2020 → hoy) y percentil 3 años. Percentil ≤10% alerta riesgo de short-squeeze alcista; ≥90% saturación larga.</p>
+      <div class="ig-chart sm" id="chart-cot"></div>
+    </section>
+    <section class="ig-card">
+      <div class="ig-cardhead">
+        <h2 class="ig-h2">Estructura de la Curva CBOT (Carry vs Backwardation)</h2>
+        <span id="curve-badge" class="ig-pill ig-neu">—</span>
+      </div>
+      <p class="ig-note" id="curve-note">Vencimientos líquidos M1 → M5. Backwardation (M1 &gt; M3) delata estrechez física real en silos y refuerza cobertura Defensiva (75%).</p>
+      <div class="ig-chart sm" id="chart-curve"></div>
+    </section>
+  </div>
+
+  <section class="ig-card">
+    <div class="ig-cardhead">
+      <h2 class="ig-h2">Auditoría predictiva del índice (2020 → hoy · según pesos actuales)</h2>
+      <span class="ig-note" id="audit-scope" style="margin:0">—</span>
+    </div>
+    <p class="ig-note">Retorno promedio observado del futuro 1 mes y 3 meses después de cada régimen del índice (recalculado en vivo al mover los pesos).</p>
+    <div class="ig-tablewrap">
+      <table class="ig-table" id="tbl-audit">
+        <thead><tr>
+          <th>Régimen del Índice</th>
+          <th>Meses (n)</th>
+          <th>Retorno prom. 1M</th>
+          <th>% Alza 1M</th>
+          <th>Retorno prom. 3M</th>
+          <th>% Alza 3M</th>
+        </tr></thead>
+        <tbody id="tb-audit"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="metodologia">
+    <summary>Metodología, COT, Curva, puente AC v2.6 y fuentes oficiales</summary>
+    <p><b>Fundamental (50%).</b> Del WASDE oficial del USDA (XML ESMIS + histórico desde abr-2010) se toma la campaña proyectada de cada reporte para EE.UU.: relación inventarios finales / uso total (S/U). Cuatro señales normalizadas con signo invertido (S/U bajo o cayendo = alcista): nivel del S/U frente a su historia expansiva (35%); cambio frente a la campaña anterior (25%); revisión frente al WASDE previo de la misma campaña (25%); S/U mundial (15%).</p>
+    <p><b>Técnico (35%).</b> MA de 40 periodos en diario y semanal (65% semanal): posición del precio frente a la MA y pendiente de la MA normalizadas por volatilidad de 40 periodos (70%), más RSI(14) como confirmación (30%). Distancia &gt;2 desviaciones frente a MA40 semanal marca zona de reversión.</p>
+    <p><b>Estacional (15%).</b> Retorno histórico del mes siguiente frente al retorno típico mensual y tasa de acierto usando estrictamente años previos desde 2000.</p>
+    <p><b>Posicionamiento CFTC COT (Managed Money).</b> Posición neta (Largos − Cortos) de fondos administrados desde la API pública oficial de la CFTC (Disaggregated Futures-Only). El percentil móvil de 3 años (156 semanas) identifica extremos de posicionamiento: ≤10% señala riesgo de <em>short-squeeze</em> alcista ante cualquier catalizador; ≥90% indica saturación larga.</p>
+    <p><b>Estructura de la Curva CBOT (M1–M5).</b> Spread entre el vencimiento frontal M1 y el tercer vencimiento M3. Si M1 cotiza por encima de M3 (<em>backwardation</em>), el mercado físico exige prima de inmediatez y valida activar cobertura defensiva.</p>
+    <p><b>Puente operativo AC · Cobertura Granos v2.6.</b> Traduce el régimen macro + curva + COT a un perfil de ejecución en TradingView: <em>Defensivo (Stop 75%)</em> si Índice ≥ +30, o Índice ≥ +15 con S/U apretado, o <em>Backwardation</em> con Índice ≥ +10; <em>Participativo (Stop 35%)</em> si Índice ≤ −15 con técnico negativo y sin backwardation; <em>Balanceado (Stop 50%)</em> en el resto.</p>
+    <p><b>Régimen:</b> ≥ +50 alcista fuerte · +15 a +50 alcista · −15 a +15 neutral · −50 a −15 bajista · ≤ −50 bajista fuerte. Herramienta cuantitativa de análisis, no recomendación de inversión.</p>
+  </details>
+
+  <p class="ig-foot" id="ig-footer">—</p>
+</div>
+</div>
+
+<script>
+const __CSV = __INJECT_CSV_JSON__;
+const __META = __INJECT_META_JSON__;
+
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  const ORDEN = ["maiz","soya","harina","aceite","trigo"];
+
+  function parseCSV(txt){
+    const lines = txt.trim().split(/\r?\n/);
+    const hdr = lines[0].split(",");
+    return lines.slice(1).map(l => {
+      const cols = l.split(",");
+      const o = {};
+      hdr.forEach((h, i) => o[h] = cols[i] ?? "");
+      return o;
+    });
+  }
+
+  const DATA = {};
+  for (const k in __CSV) DATA[k] = parseCSV(__CSV[k]);
+  const BASE = DATA.indice.map(r => ({ f: +r.fundamental, t: +r.tecnico, e: +r.estacional }));
+
+  const state = { prod: "maiz", showUsdT: false };
+
+  const f0 = v => (v == null || isNaN(v)) ? "—" : Math.round(v).toLocaleString("es-ES");
+  const f1 = v => (v == null || isNaN(v)) ? "—" : v.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const f2 = v => (v == null || isNaN(v)) ? "—" : v.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const s0 = v => (v == null || isNaN(v)) ? "—" : (v > 0 ? "+" : "") + Math.round(v).toLocaleString("es-ES");
+  const s1 = v => (v == null || isNaN(v)) ? "—" : (v > 0 ? "+" : "") + v.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const parseD = s => { const p = s.split("-"); return new Date(Date.UTC(+p[0], +p[1]-1, +p[2])); };
+  const fmtD = d => `${String(d.getUTCDate()).padStart(2,"0")} ${MESES[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  const fmtMY = d => `${MESES[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  const cls = v => (v == null || isNaN(v)) ? "ig-neu" : (v >= 15 ? "ig-pos" : (v <= -15 ? "ig-neg" : "ig-neu"));
+  const colV = v => v >= 0 ? "var(--color-ok)" : "var(--color-bad)";
+  const reg = v => v >= 50 ? "Alcista fuerte" : v >= 15 ? "Alcista" : v > -15 ? "Neutral" : v > -50 ? "Bajista" : "Bajista fuerte";
+
+  function fmtPx(prod, val){
+    if (val == null || isNaN(val)) return "—";
+    const b = __META.ac_bridge[prod];
+    if (state.showUsdT && b) return "$" + f1(val * b.conv) + "/t";
+    return prod === "harina" ? f1(val) : f2(val);
+  }
+
+  function svgEl(tag, attrs, parent){
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  function niceDomain(minV, maxV){
+    if (minV === maxV) { minV -= 1; maxV += 1; }
+    const pad = (maxV - minV) * 0.06;
+    return [minV - pad, maxV + pad];
+  }
+
+  function makeTicks(minV, maxV, count = 5){
+    const out = [];
+    for (let i = 0; i < count; i++) out.push(minV + (i / (count - 1)) * (maxV - minV));
+    return out;
+  }
+
+  function setupSVG(el, h){
+    el.innerHTML = "";
+    const w = Math.max(300, Math.floor(el.clientWidth || 680));
+    const svg = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img" }, el);
+    const tip = document.createElement("div");
+    tip.className = "ig-tip";
+    el.appendChild(tip);
+    return { w, h, svg, tip };
+  }
+
+  function showTip(tip, el, x, y, lines){
+    tip.innerHTML = lines.map(([k, v]) => k ? `<div><span>${k}: </span><b>${v}</b></div>` : `<div><b>${v}</b></div>`).join("");
+    const W = el.clientWidth || 600;
+    const svgW = +el.querySelector("svg").getAttribute("viewBox").split(" ")[2];
+    const scale = W / svgW;
+    tip.style.opacity = "1";
+    const tw = tip.offsetWidth || 160;
+    let left = x * scale + 12;
+    if (left + tw > W) left = x * scale - tw - 12;
+    tip.style.left = Math.max(0, left) + "px";
+    tip.style.top = Math.max(0, y * scale - 14) + "px";
+  }
+
+  function drawLineChart(el, data, series, opts){
+    const h = opts.h || 245;
+    const { w, svg, tip } = setupSVG(el, h);
+    const leg = document.createElement("div");
+    leg.className = "ig-legend";
+    series.forEach(s => {
+      const sp = document.createElement("span");
+      sp.innerHTML = `<i class="ig-sw" style="background:${s.color}"></i>${s.label}`;
+      leg.appendChild(sp);
+    });
+    el.insertBefore(leg, svg);
+
+    const allV = data.flatMap(d => series.map(s => d[s.k])).filter(v => v != null && !isNaN(v));
+    const [yMin, yMax] = opts.dom || niceDomain(Math.min(...allV), Math.max(...allV));
+    const ml = 46, mr = 12, mt = 10, mb = 26;
+    const tMin = data[0].f.getTime(), tMax = data[data.length - 1].f.getTime();
+    const xOf = t => ml + ((t - tMin) / (tMax - tMin || 1)) * (w - ml - mr);
+    const yOf = v => mt + ((yMax - v) / (yMax - yMin || 1)) * (h - mt - mb);
+
+    const ticks = opts.yTicks || makeTicks(yMin, yMax, 5);
+    ticks.forEach(v => {
+      const y = yOf(v);
+      svgEl("line", { x1: ml, x2: w - mr, y1: y, y2: y, stroke: "var(--grid)" }, svg);
+      const t = svgEl("text", { x: ml - 6, y: y + 4, "text-anchor": "end" }, svg);
+      t.textContent = (opts.fy || f0)(v);
+    });
+
+    (opts.refs || []).forEach(v => {
+      const y = yOf(v);
+      svgEl("line", { x1: ml, x2: w - mr, y1: y, y2: y, stroke: "var(--ref)", "stroke-dasharray": v === 0 ? "" : "3 3" }, svg);
+    });
+
+    series.forEach(s => {
+      const pts = data.filter(d => d[s.k] != null && !isNaN(d[s.k]));
+      if (!pts.length) return;
+      const dPath = pts.map((d, i) => `${i === 0 ? "M" : "L"}${xOf(d.f.getTime()).toFixed(1)},${yOf(d[s.k]).toFixed(1)}`).join(" ");
+      svgEl("path", { d: dPath, fill: "none", stroke: s.color, "stroke-width": s.w || 1.8 }, svg);
+    });
+
+    // X axis labels
+    const nX = Math.max(3, Math.min(7, Math.floor((w - ml - mr) / 100)));
+    svgEl("line", { x1: ml, x2: w - mr, y1: h - mb, y2: h - mb, stroke: "var(--axis)" }, svg);
+    for (let i = 0; i < nX; i++){
+      const frac = i / (nX - 1);
+      const dt = new Date(tMin + frac * (tMax - tMin));
+      const x = ml + frac * (w - ml - mr);
+      const tx = svgEl("text", { x, y: h - 8, "text-anchor": i === 0 ? "start" : (i === nX - 1 ? "end" : "middle") }, svg);
+      tx.textContent = (opts.fx || fmtMY)(dt);
+    }
+
+    const cur = svgEl("line", { y1: mt, y2: h - mb, stroke: "var(--ref)", opacity: 0 }, svg);
+    const hit = svgEl("rect", { x: ml, y: 0, width: w - ml - mr, height: h, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", ev => {
+      const rect = svg.getBoundingClientRect();
+      const mx = (ev.clientX - rect.left) * (w / rect.width);
+      const my = (ev.clientY - rect.top) * (h / rect.height);
+      const tVal = tMin + ((mx - ml) / (w - ml - mr)) * (tMax - tMin);
+      let best = data[0], bestD = Infinity;
+      for (const d of data){ const dist = Math.abs(d.f.getTime() - tVal); if (dist < bestD){ bestD = dist; best = d; } }
+      const bx = xOf(best.f.getTime());
+      cur.setAttribute("x1", bx); cur.setAttribute("x2", bx); cur.setAttribute("opacity", "1");
+      const lines = [[null, (opts.ft || fmtD)(best.f)]]
+        .concat(series.map(s => [s.label, (best[s.k] == null || isNaN(best[s.k])) ? "—" : (opts.ftip || opts.fy || f1)(best[s.k])]))
+        .concat(opts.extra ? opts.extra(best) : []);
+      showTip(tip, el, bx, my, lines);
+    });
+    hit.addEventListener("pointerleave", () => { tip.style.opacity = "0"; cur.setAttribute("opacity", "0"); });
+  }
+
+  function recalcWeights(){
+    const a = +document.getElementById("wf").value;
+    const b = +document.getElementById("wt").value;
+    const c = +document.getElementById("we").value;
+    const s = (a + b + c) || 1;
+    const wf = a / s, wt = b / s, we = c / s;
+    document.getElementById("pf").textContent = Math.round(wf * 100) + "%";
+    document.getElementById("pt").textContent = Math.round(wt * 100) + "%";
+    document.getElementById("pe").textContent = Math.round(we * 100) + "%";
+    DATA.indice.forEach((r, i) => {
+      const v = wf * BASE[i].f + wt * BASE[i].t + we * BASE[i].e;
+      r.indice = String(Math.round(v * 10) / 10);
+      r.regimen = reg(v);
+    });
+  }
+
+  function latestByProd(){
+    return ORDEN.map(p => {
+      const rs = DATA.indice.filter(r => r.producto === p);
+      return rs[rs.length - 1];
+    });
+  }
+
+  function renderLectura(){
+    const ult = latestByProd();
+    const el = document.getElementById("lectura");
+    const fTxt = fmtD(parseD(ult[0].fecha));
+    const parts = ult.map(r => `<b>${r.nombre}</b> <span class="${cls(+r.indice)}"><b>${s0(+r.indice)}</b></span> (${r.regimen.toLowerCase()})`);
+    el.innerHTML = `Al cierre del <b>${fTxt}</b> (<b>WASDE ${ult[0].wasde}</b> · ${__META.last_wasde_report} · <b>COT ${__META.last_cot_date || "—"}</b>): ${parts.join(", ")}.`;
+    document.getElementById("pan-meta").textContent = `Cierre ${ult[0].fecha} · WASDE ${ult[0].wasde} · COT ${__META.last_cot_date || "—"}`;
+    document.getElementById("ig-footer").textContent =
+      `Datos al ${__META.last_date} · último WASDE ${__META.last_wasde} (${__META.last_wasde_report}) · CFTC COT ${__META.last_cot_date || "—"} · generado ${__META.generated_at}. Fuentes: USDA Official WASDE XML (ESMIS), CFTC Disaggregated COT API, futuros y curva CBOT vía Yahoo Finance. Integrado con AC · Cobertura Granos v2.6. © Alberto Cárdenas, CMT.`;
+  }
+
+  function renderPanorama(){
+    const tb = document.getElementById("tb-panorama");
+    document.getElementById("th-precio").textContent = state.showUsdT ? "Precio (USD/t)" : "Precio CBOT";
+    tb.innerHTML = "";
+    latestByProd().forEach(r => {
+      const b = __META.ac_bridge[r.producto];
+      const cv = b.curve || {};
+      const tr = document.createElement("tr");
+      tr.setAttribute("aria-selected", String(r.producto === state.prod));
+      tr.addEventListener("click", () => selectProd(r.producto));
+      const cotPill = b.cot_pct_3y <= 10 ? "ig-warn" : (b.cot_pct_3y >= 90 ? "ig-neg" : "ig-neu");
+      tr.innerHTML = `
+        <td>${r.nombre} <span style="color:var(--color-fg-muted);font-size:12px">(${b.code})</span></td>
+        <td class="${cls(+r.indice)}"><b>${s1(+r.indice)}</b></td>
+        <td><span class="ig-pill ${cls(+r.indice)}">${r.regimen}</span></td>
+        <td class="${cls(+r.fundamental)}">${s0(+r.fundamental)}</td>
+        <td class="${cls(+r.tecnico)}">${s0(+r.tecnico)}</td>
+        <td class="${cls(+r.estacional)}">${s0(+r.estacional)}</td>
+        <td>${f1(+r.su)}%</td>
+        <td>${f0(+r.rsi_w)}</td>
+        <td><b>${fmtPx(r.producto, +r.precio)}</b></td>
+        <td><span class="ig-pill ${cotPill}" title="Neto Managed Money: ${s0(b.cot_net)} ctos (${s1(b.cot_pct_oi)}% OI)">P${f0(b.cot_pct_3y)}</span></td>
+        <td><span class="ig-pill ${cv.cls || "ig-neu"}" title="${cv.m1_lbl || "M1"} vs ${cv.m3_lbl || "M3"}: ${s1(cv.spread_pct || 0)}%">${cv.regime || "—"} ${s1(cv.spread_pct || 0)}%</span></td>
+        <td><span class="ig-pill ${b.perfil_cls}" title="${b.perfil_razon || ""}">${b.perfil_sug}</span></td>
+      `;
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderKPIs(){
+    const rs = DATA.indice.filter(r => r.producto === state.prod);
+    const r = rs[rs.length - 1];
+    const b = __META.ac_bridge[state.prod];
+    const dist = +r.dist_ma40_w;
+    document.getElementById("kpis").innerHTML = `
+      <div class="ig-kpi"><span class="ig-kpi-l">Índice compuesto</span><span class="ig-kpi-v ${cls(+r.indice)}">${s1(+r.indice)}</span><span class="ig-kpi-s">${r.regimen}</span></div>
+      <div class="ig-kpi"><span class="ig-kpi-l">Fundamental (WASDE)</span><span class="ig-kpi-v ${cls(+r.fundamental)}">${s0(+r.fundamental)}</span><span class="ig-kpi-s">WASDE ${r.wasde} · campaña ${r.campana}</span></div>
+      <div class="ig-kpi"><span class="ig-kpi-l">Técnico</span><span class="ig-kpi-v ${cls(+r.tecnico)}">${s0(+r.tecnico)}</span><span class="ig-kpi-s">RSI sem. ${f0(+r.rsi_w)} · diario ${f0(+r.rsi_d)}</span></div>
+      <div class="ig-kpi"><span class="ig-kpi-l">Estacional (mes sig.)</span><span class="ig-kpi-v ${cls(+r.estacional)}">${s0(+r.estacional)}</span><span class="ig-kpi-s">ret. prom. ${s1(+r.estac_ret_prom)}% · sube ${f0(+r.estac_acierto)}% años</span></div>
+      <div class="ig-kpi"><span class="ig-kpi-l">S/U EE.UU. (inventarios/uso)</span><span class="ig-kpi-v">${f1(+r.su)}%</span><span class="ig-kpi-s">camp. ant. ${f1(+r.su_prev_campana)}% · mundo ${f1(+r.su_mundo)}%</span></div>
+      <div class="ig-kpi"><span class="ig-kpi-l">Precio vs MA40 semanal</span><span class="ig-kpi-v ${dist >= 0 ? "ig-pos" : "ig-neg"}">${s1(dist)}%</span><span class="ig-kpi-s">px ${fmtPx(state.prod, +r.precio)} · MA40 ${fmtPx(state.prod, +r.ma40_w)} · pend. ${s1(+r.pend_ma40_w)}%</span></div>
+    `;
+    const minAtrTxt = b.ac_min_atr > 0 ? ` · dist. mín. ${b.ac_min_atr} ATR` : "";
+    const cv = b.curve || {};
+    document.getElementById("ac-bridge-bar").innerHTML = `
+      <div><b>Puente Compras · AC v2.6 (${r.nombre} ${b.code}):</b> Preset Auto <code>SMA${b.ac_sma} · n2${minAtrTxt}</code> · Velocidad diaria: <strong class="${b.ac_speed > 1 ? "ig-neg" : (b.ac_speed < 1 ? "ig-pos" : "")}">${b.ac_speed_lbl}</strong> (SMA${b.ac_sma} = ${f2(b.sma_ac_val)} ${b.unit})<br><span style="color:var(--color-fg-muted)">Motivo del perfil: ${b.perfil_razon || "—"} · Curva: <b>${cv.regime || "—"}</b> (${s1(cv.spread_pct || 0)}%) · Fondos COT: <b>${s0(b.cot_net)}</b> ctos (P${f0(b.cot_pct_3y)})</span></div>
+      <div style="text-align:right">Paridad futuro: <strong>$${f1(b.usd_t)} USD/TM</strong><br>Perfil sugerido: <span class="ig-pill ${b.perfil_cls}">${b.perfil_sug}</span></div>
+    `;
+  }
+
+  function renderChartIndice(){
+    const el = document.getElementById("chart-indice");
+    const rows = DATA.indice.filter(r => r.producto === state.prod);
+    const data = rows.map(r => ({
+      f: parseD(r.fecha), p: +r.precio, i: +r.indice, rg: r.regimen, rev: +r.reversion,
+      fu: +r.fundamental, te: +r.tecnico, es: +r.estacional
+    }));
+    const { w, h, svg, tip } = setupSVG(el, 320);
+    const ml = 42, mr = 54, mt = 14, mb = 28;
+    const pVals = data.map(d => d.p);
+    const [pMin, pMax] = niceDomain(Math.min(...pVals), Math.max(...pVals));
+    const tMin = data[0].f.getTime(), tMax = data[data.length - 1].f.getTime();
+    const xOf = t => ml + 8 + ((t - tMin) / (tMax - tMin || 1)) * (w - ml - mr - 16);
+    const yI = v => mt + ((100 - v) / 200) * (h - mt - mb);
+    const yP = v => mt + ((pMax - v) / (pMax - pMin || 1)) * (h - mt - mb);
+
+    [-100, -50, 0, 50, 100].forEach(v => {
+      const y = yI(v);
+      svgEl("line", { x1: ml, x2: w - mr, y1: y, y2: y, stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, svg);
+      const t = svgEl("text", { x: ml - 6, y: y + 4, "text-anchor": "end" }, svg);
+      t.textContent = v;
+    });
+    [50, 15, -15, -50].forEach(v => {
+      svgEl("line", { x1: ml, x2: w - mr, y1: yI(v), y2: yI(v), stroke: "var(--ref)", "stroke-dasharray": "2 3" }, svg);
+    });
+    makeTicks(pMin, pMax, 5).forEach(v => {
+      const y = yP(v);
+      const t = svgEl("text", { x: w - mr + 6, y: y + 4, "text-anchor": "start" }, svg);
+      t.textContent = state.showUsdT ? Math.round(v * __META.ac_bridge[state.prod].conv) : Math.round(v);
+    });
+
+    const bw = Math.max(2, ((w - ml - mr - 16) / Math.max(1, data.length)) * 0.72);
+    const y0 = yI(0);
+    data.forEach(d => {
+      const x = xOf(d.f.getTime()), yv = yI(d.i);
+      svgEl("rect", { x: x - bw / 2, y: Math.min(y0, yv), width: bw, height: Math.max(1, Math.abs(yv - y0)), fill: colV(d.i), opacity: 0.55 }, svg);
+    });
+
+    const dPath = data.map((d, i) => `${i === 0 ? "M" : "L"}${xOf(d.f.getTime()).toFixed(1)},${yP(d.p).toFixed(1)}`).join(" ");
+    svgEl("path", { d: dPath, fill: "none", stroke: "var(--s1)", "stroke-width": 2.2 }, svg);
+
+    data.filter(d => d.rev !== 0).forEach(d => {
+      const cx = xOf(d.f.getTime()), cy = yP(d.p) + (d.rev > 0 ? 12 : -12);
+      const pts = d.rev > 0 ? `${cx},${cy - 5} ${cx - 5},${cy + 4} ${cx + 5},${cy + 4}` : `${cx},${cy + 5} ${cx - 5},${cy - 4} ${cx + 5},${cy - 4}`;
+      svgEl("polygon", { points: pts, fill: d.rev > 0 ? "var(--color-ok)" : "var(--color-warn)" }, svg);
+    });
+
+    svgEl("line", { x1: ml, x2: w - mr, y1: h - mb, y2: h - mb, stroke: "var(--axis)" }, svg);
+    const nX = Math.max(3, Math.min(7, Math.floor((w - ml - mr) / 110)));
+    for (let i = 0; i < nX; i++){
+      const frac = i / (nX - 1);
+      const dt = new Date(tMin + frac * (tMax - tMin));
+      const x = ml + 8 + frac * (w - ml - mr - 16);
+      const tx = svgEl("text", { x, y: h - 8, "text-anchor": i === 0 ? "start" : (i === nX - 1 ? "end" : "middle") }, svg);
+      tx.textContent = fmtMY(dt);
+    }
+
+    const cur = svgEl("line", { y1: mt, y2: h - mb, stroke: "var(--ref)", opacity: 0 }, svg);
+    const hit = svgEl("rect", { x: ml, y: 0, width: w - ml - mr, height: h, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", ev => {
+      const rect = svg.getBoundingClientRect();
+      const mx = (ev.clientX - rect.left) * (w / rect.width);
+      const tVal = tMin + ((mx - ml - 8) / (w - ml - mr - 16)) * (tMax - tMin);
+      let best = data[0], bd = Infinity;
+      for (const d of data){ const dist = Math.abs(d.f.getTime() - tVal); if (dist < bd){ bd = dist; best = d; } }
+      const bx = xOf(best.f.getTime());
+      cur.setAttribute("x1", bx); cur.setAttribute("x2", bx); cur.setAttribute("opacity", "1");
+      const lines = [
+        [null, fmtD(best.f)],
+        ["Índice", `${s1(best.i)} · ${best.rg}`],
+        ["Precio", fmtPx(state.prod, best.p)],
+        ["F / T / E", `${s0(best.fu)} / ${s0(best.te)} / ${s0(best.es)}`]
+      ];
+      if (best.rev) lines.push(["Reversión", best.rev > 0 ? "sobreventa" : "sobrecompra"]);
+      showTip(tip, el, bx, yP(best.p), lines);
+    });
+    hit.addEventListener("pointerleave", () => { tip.style.opacity = "0"; cur.setAttribute("opacity", "0"); });
+  }
+
+  function renderSubCharts(){
+    const rows = DATA.indice.filter(r => r.producto === state.prod);
+    const dComp = rows.map(r => ({ f: parseD(r.fecha), fu: +r.fundamental, te: +r.tecnico, es: +r.estacional }));
+    drawLineChart(document.getElementById("chart-comp"), dComp, [
+      { k: "fu", label: "Fundamental", color: "var(--s1)", w: 2.2 },
+      { k: "te", label: "Técnico", color: "var(--s2)", w: 1.8 },
+      { k: "es", label: "Estacional", color: "var(--s3)", w: 1.3 }
+    ], { dom: [-100, 100], yTicks: [-100, -50, 0, 50, 100], refs: [0], ftip: s0 });
+
+    const dFund = rows.map(r => ({ f: parseD(r.fecha), a: +r.s_nivel, b: +r.s_interanual, c: +r.s_revision, d: +r.s_mundo, su: +r.su, cp: r.campana, ws: r.wasde }));
+    drawLineChart(document.getElementById("chart-fund"), dFund, [
+      { k: "a", label: "Nivel S/U", color: "var(--s1)", w: 2.2 },
+      { k: "b", label: "vs camp. ant.", color: "var(--s2)", w: 1.7 },
+      { k: "c", label: "Revisión WASDE", color: "var(--s3)", w: 1.3 },
+      { k: "d", label: "Mundo", color: "var(--s4)", w: 1.3 }
+    ], { dom: [-100, 100], yTicks: [-100, -50, 0, 50, 100], refs: [0], ftip: s0, extra: d => [["S/U EE.UU.", `${f1(d.su)}% · ${d.cp} · W${d.ws}`]] });
+
+    const sem = DATA.semanal.filter(r => r.producto === state.prod).map(r => ({
+      f: parseD(r.fecha), p: r.precio ? +r.precio : null, ma: r.ma40 ? +r.ma40 : null, rsi: r.rsi ? +r.rsi : null
+    }));
+    drawLineChart(document.getElementById("chart-semanal-top"), sem, [
+      { k: "p", label: "Precio semanal", color: "var(--s1)", w: 1.8 },
+      { k: "ma", label: "MA40 semanal", color: "var(--s2)", w: 2.2 }
+    ], { h: 255, fy: v => state.showUsdT ? Math.round(v * __META.ac_bridge[state.prod].conv) : Math.round(v), ftip: v => fmtPx(state.prod, v) });
+
+    drawLineChart(document.getElementById("chart-semanal-bot"), sem, [
+      { k: "rsi", label: "RSI(14) semanal", color: "var(--s3)", w: 1.7 }
+    ], { h: 140, dom: [0, 100], yTicks: [0, 30, 50, 70, 100], refs: [30, 50, 70], ftip: f0 });
+
+    const bal = DATA.balance.filter(r => r.producto === state.prod).map(r => ({
+      f: parseD(r.fecha_pub), us: +r.su, mu: +r.su_mundo, cp: r.campana, w: r.wasde, fin: +r.finales, uso: +r.uso
+    }));
+    drawLineChart(document.getElementById("chart-balance"), bal, [
+      { k: "us", label: "EE.UU.", color: "var(--s1)", w: 2.2 },
+      { k: "mu", label: "Mundo", color: "var(--s2)", w: 1.6 }
+    ], { fy: v => f0(v) + "%", ftip: v => f1(v) + "%", fx: d => String(d.getUTCFullYear()), extra: d => [["Reporte", `WASDE ${d.w} · ${d.cp}`], ["Finales / uso", `${f0(d.fin)} / ${f0(d.uso)}`]] });
+  }
+
+  function renderEstac(){
+    const el = document.getElementById("chart-estac");
+    const data = DATA.estac.filter(r => r.producto === state.prod).map(r => ({ m: +r.mes, r: +r.ret_prom, a: +r.acierto }));
+    const rs = DATA.indice.filter(r => r.producto === state.prod);
+    const ult = parseD(rs[rs.length - 1].fecha);
+    const nextM = ((ult.getUTCMonth() + 1) % 12) + 1;
+
+    const { w, h, svg, tip } = setupSVG(el, 240);
+    const ml = 46, mr = 10, mt = 14, mb = 26;
+    const vals = data.map(d => d.r).concat([0]);
+    const [yMin, yMax] = niceDomain(Math.min(...vals), Math.max(...vals));
+    const yOf = v => mt + ((yMax - v) / (yMax - yMin || 1)) * (h - mt - mb);
+    const y0 = yOf(0);
+
+    makeTicks(yMin, yMax, 5).forEach(v => {
+      const y = yOf(v);
+      svgEl("line", { x1: ml, x2: w - mr, y1: y, y2: y, stroke: "var(--grid)" }, svg);
+      const t = svgEl("text", { x: ml - 6, y: y + 4, "text-anchor": "end" }, svg);
+      t.textContent = f1(v) + "%";
+    });
+    svgEl("line", { x1: ml, x2: w - mr, y1: y0, y2: y0, stroke: "var(--axis)" }, svg);
+
+    const slot = (w - ml - mr) / 12;
+    const bw = slot * 0.7;
+    data.forEach((d, idx) => {
+      const cx = ml + (idx + 0.5) * slot;
+      const yv = yOf(d.r);
+      svgEl("rect", {
+        x: cx - bw / 2, y: Math.min(y0, yv), width: bw, height: Math.max(1.5, Math.abs(yv - y0)),
+        fill: colV(d.r), opacity: d.m === nextM ? 1 : 0.45,
+        stroke: d.m === nextM ? "var(--color-fg)" : "none", "stroke-width": 1.2
+      }, svg);
+      const tx = svgEl("text", { x: cx, y: h - 8, "text-anchor": "middle" }, svg);
+      tx.textContent = MESES[d.m - 1];
+    });
+
+    const hit = svgEl("rect", { x: ml, y: 0, width: w - ml - mr, height: h, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", ev => {
+      const rect = svg.getBoundingClientRect();
+      const mx = (ev.clientX - rect.left) * (w / rect.width);
+      const my = (ev.clientY - rect.top) * (h / rect.height);
+      const i = Math.max(0, Math.min(11, Math.floor((mx - ml) / slot)));
+      const d = data[i]; if (!d) return;
+      showTip(tip, el, ml + (i + 0.5) * slot, my, [
+        [null, MESES[d.m - 1] + (d.m === nextM ? " (mes siguiente)" : "")],
+        ["Retorno prom.", s1(d.r) + "%"],
+        ["Años al alza", f0(d.a) + "%"]
+      ]);
+    });
+    hit.addEventListener("pointerleave", () => tip.style.opacity = "0");
+  }
+
+  function renderCOT(){
+    const el = document.getElementById("chart-cot");
+    const b = __META.ac_bridge[state.prod];
+    const badge = document.getElementById("cot-badge");
+    badge.className = "ig-pill " + (b.cot_cls || "ig-neu");
+    badge.textContent = `P${f0(b.cot_pct_3y)} · ${b.cot_flag}`;
+    document.getElementById("cot-note").innerHTML =
+      `Al <b>${b.cot_date || "—"}</b>: Neto Managed Money <b>${s0(b.cot_net)} contratos</b> (${s1(b.cot_pct_oi)}% del Open Interest · percentil 3a: <b>${f0(b.cot_pct_3y)}%</b>).`;
+
+    const rows = (DATA.cot || []).filter(r => r.producto === state.prod).map(r => ({
+      f: parseD(r.fecha), net: +r.net, lg: +r.long, sh: +r.short, pctOi: +r.net_pct_oi, p3: +r.pct_3y
+    }));
+    if (!rows.length) { el.innerHTML = '<p class="ig-note">Sin datos COT disponibles.</p>'; return; }
+
+    const { w, h, svg, tip } = setupSVG(el, 240);
+    const ml = 56, mr = 10, mt = 14, mb = 26;
+    const vals = rows.map(d => d.net).concat([0]);
+    const [yMin, yMax] = niceDomain(Math.min(...vals), Math.max(...vals));
+    const tMin = rows[0].f.getTime(), tMax = rows[rows.length - 1].f.getTime();
+    const xOf = t => ml + 4 + ((t - tMin) / (tMax - tMin || 1)) * (w - ml - mr - 8);
+    const yOf = v => mt + ((yMax - v) / (yMax - yMin || 1)) * (h - mt - mb);
+    const y0 = yOf(0);
+
+    makeTicks(yMin, yMax, 5).forEach(v => {
+      const y = yOf(v);
+      svgEl("line", { x1: ml, x2: w - mr, y1: y, y2: y, stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, svg);
+      const t = svgEl("text", { x: ml - 6, y: y + 4, "text-anchor": "end" }, svg);
+      t.textContent = Math.round(v / 1000) + "k";
+    });
+    svgEl("line", { x1: ml, x2: w - mr, y1: y0, y2: y0, stroke: "var(--axis)" }, svg);
+
+    const bw = Math.max(1.2, ((w - ml - mr - 8) / rows.length) * 0.85);
+    rows.forEach(d => {
+      const x = xOf(d.f.getTime()), yv = yOf(d.net);
+      svgEl("rect", { x: x - bw / 2, y: Math.min(y0, yv), width: bw, height: Math.max(1, Math.abs(yv - y0)), fill: colV(d.net), opacity: 0.65 }, svg);
+    });
+
+    svgEl("line", { x1: ml, x2: w - mr, y1: h - mb, y2: h - mb, stroke: "var(--axis)" }, svg);
+    const nX = Math.max(3, Math.min(6, Math.floor((w - ml - mr) / 90)));
+    for (let i = 0; i < nX; i++){
+      const frac = i / (nX - 1);
+      const dt = new Date(tMin + frac * (tMax - tMin));
+      const x = ml + 4 + frac * (w - ml - mr - 8);
+      const tx = svgEl("text", { x, y: h - 8, "text-anchor": i === 0 ? "start" : (i === nX - 1 ? "end" : "middle") }, svg);
+      tx.textContent = String(dt.getUTCFullYear());
+    }
+
+    const cur = svgEl("line", { y1: mt, y2: h - mb, stroke: "var(--ref)", opacity: 0 }, svg);
+    const hit = svgEl("rect", { x: ml, y: 0, width: w - ml - mr, height: h, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", ev => {
+      const rect = svg.getBoundingClientRect();
+      const mx = (ev.clientX - rect.left) * (w / rect.width);
+      const my = (ev.clientY - rect.top) * (h / rect.height);
+      const tVal = tMin + ((mx - ml - 4) / (w - ml - mr - 8)) * (tMax - tMin);
+      let best = rows[0], bd = Infinity;
+      for (const d of rows){ const dist = Math.abs(d.f.getTime() - tVal); if (dist < bd){ bd = dist; best = d; } }
+      const bx = xOf(best.f.getTime());
+      cur.setAttribute("x1", bx); cur.setAttribute("x2", bx); cur.setAttribute("opacity", "1");
+      showTip(tip, el, bx, my, [
+        [null, fmtD(best.f)],
+        ["Neto Fondos", s0(best.net) + " ctos"],
+        ["Largos / Cortos", `${f0(best.lg)} / ${f0(best.sh)}`],
+        ["% Open Interest", s1(best.pctOi) + "%"],
+        ["Percentil 3 años", f0(best.p3) + "%"]
+      ]);
+    });
+    hit.addEventListener("pointerleave", () => { tip.style.opacity = "0"; cur.setAttribute("opacity", "0"); });
+  }
+
+  function renderCurve(){
+    const el = document.getElementById("chart-curve");
+    const b = __META.ac_bridge[state.prod];
+    const cv = b.curve || {};
+    const pts = cv.contracts || [];
+    const badge = document.getElementById("curve-badge");
+    badge.className = "ig-pill " + (cv.cls || "ig-neu");
+    badge.textContent = `${cv.regime || "—"} (${s1(cv.spread_pct || 0)}%)`;
+    document.getElementById("curve-note").innerHTML =
+      `${cv.note || ""}. Spread frontal <b>${cv.m1_lbl || "M1"} − ${cv.m3_lbl || "M3"}</b>: <b>${s1(cv.spread_pts || 0)} ${b.unit}</b> (${s1(cv.spread_usd_t || 0)} USD/t · ${s1(cv.spread_pct || 0)}%).`;
+
+    if (pts.length < 2) { el.innerHTML = '<p class="ig-note">Sin contratos futuros disponibles.</p>'; return; }
+
+    const { w, h, svg, tip } = setupSVG(el, 240);
+    const ml = 54, mr = 22, mt = 24, mb = 32;
+    const vals = pts.map(p => state.showUsdT ? p.usd_t : p.price);
+    const [yMin, yMax] = niceDomain(Math.min(...vals), Math.max(...vals));
+    const xOf = idx => ml + 14 + (idx / (pts.length - 1)) * (w - ml - mr - 28);
+    const yOf = v => mt + ((yMax - v) / (yMax - yMin || 1)) * (h - mt - mb);
+
+    makeTicks(yMin, yMax, 5).forEach(v => {
+      const y = yOf(v);
+      svgEl("line", { x1: ml, x2: w - mr, y1: y, y2: y, stroke: "var(--grid)" }, svg);
+      const t = svgEl("text", { x: ml - 6, y: y + 4, "text-anchor": "end" }, svg);
+      t.textContent = state.showUsdT ? "$" + Math.round(v) : f1(v);
+    });
+    svgEl("line", { x1: ml, x2: w - mr, y1: h - mb, y2: h - mb, stroke: "var(--axis)" }, svg);
+    // Horizontal reference at M1
+    svgEl("line", { x1: ml, x2: w - mr, y1: yOf(vals[0]), y2: yOf(vals[0]), stroke: "var(--ref)", "stroke-dasharray": "3 3" }, svg);
+
+    const colLine = cv.regime === "Backwardation" ? "var(--color-bad)" : (cv.regime === "Carry" ? "var(--color-ok)" : "var(--s1)");
+    const dPath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(vals[i]).toFixed(1)}`).join(" ");
+    svgEl("path", { d: dPath, fill: "none", stroke: colLine, "stroke-width": 2.4 }, svg);
+
+    pts.forEach((p, i) => {
+      const cx = xOf(i), cy = yOf(vals[i]);
+      svgEl("circle", { cx, cy, r: i === 0 || i === 2 ? 5.5 : 4, fill: colLine, stroke: "var(--color-panel)", "stroke-width": 1.6 }, svg);
+      const vt = svgEl("text", { x: cx, y: cy - 10, "text-anchor": "middle" }, svg);
+      vt.style.fill = "var(--color-fg)";
+      vt.style.fontWeight = "600";
+      vt.textContent = state.showUsdT ? "$" + f0(p.usd_t) : fmtPx(state.prod, p.price);
+      const lt = svgEl("text", { x: cx, y: h - 10, "text-anchor": "middle" }, svg);
+      lt.textContent = p.label;
+    });
+
+    const hit = svgEl("rect", { x: ml, y: 0, width: w - ml - mr, height: h, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", ev => {
+      const rect = svg.getBoundingClientRect();
+      const mx = (ev.clientX - rect.left) * (w / rect.width);
+      const my = (ev.clientY - rect.top) * (h / rect.height);
+      let bestI = 0, bd = Infinity;
+      pts.forEach((_, i) => { const d = Math.abs(xOf(i) - mx); if (d < bd){ bd = d; bestI = i; } });
+      const p = pts[bestI];
+      showTip(tip, el, xOf(bestI), my, [
+        [null, `${p.sym} (${p.label})`],
+        ["Precio CBOT", `${p.price} ${b.unit}`],
+        ["Paridad", `$${f1(p.usd_t)} USD/TM`],
+        ["vs M1", s1(p.vs_m1_pct || 0) + "%"]
+      ]);
+    });
+    hit.addEventListener("pointerleave", () => tip.style.opacity = "0");
+  }
+
+  function renderAudit(){
+    const regs = ["Alcista fuerte", "Alcista", "Neutral", "Bajista", "Bajista fuerte"];
+    const rows = DATA.indice.filter(r => r.producto === state.prod && r.ret_1m_fwd !== "");
+    const allRows = DATA.indice.filter(r => r.ret_1m_fwd !== "");
+    const prodName = rows[0] ? rows[0].nombre : state.prod;
+    document.getElementById("audit-scope").textContent = `${prodName} (${rows.length} meses) · Todos los granos (${allRows.length} obs.)`;
+
+    const tb = document.getElementById("tb-audit");
+    tb.innerHTML = regs.map(rg => {
+      const sub = rows.filter(r => r.regimen === rg);
+      const n = sub.length;
+      if (!n) return `<tr><td><span class="ig-pill ig-neu">${rg}</span></td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;
+      const r1 = sub.map(r => +r.ret_1m_fwd);
+      const r3 = sub.filter(r => r.ret_3m_fwd !== "").map(r => +r.ret_3m_fwd);
+      const m1 = r1.reduce((a, b) => a + b, 0) / r1.length;
+      const w1 = r1.filter(v => v > 0).length / r1.length * 100;
+      const m3 = r3.length ? r3.reduce((a, b) => a + b, 0) / r3.length : null;
+      const w3 = r3.length ? r3.filter(v => v > 0).length / r3.length * 100 : null;
+      const pCls = rg.startsWith("Alcista") ? "ig-pos" : (rg.startsWith("Bajista") ? "ig-neg" : "ig-neu");
+      return `
+        <tr>
+          <td><span class="ig-pill ${pCls}">${rg}</span></td>
+          <td>${n}</td>
+          <td class="${m1 >= 0 ? "ig-pos" : "ig-neg"}"><b>${s1(m1)}%</b></td>
+          <td>${f0(w1)}%</td>
+          <td class="${m3 == null ? "ig-neu" : (m3 >= 0 ? "ig-pos" : "ig-neg")}"><b>${m3 == null ? "—" : s1(m3) + "%"}</b></td>
+          <td>${w3 == null ? "—" : f0(w3) + "%"}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function renderAll(){
+    renderLectura();
+    renderPanorama();
+    renderKPIs();
+    renderChartIndice();
+    renderSubCharts();
+    renderEstac();
+    renderCOT();
+    renderCurve();
+    renderAudit();
+  }
+
+  function selectProd(p){
+    state.prod = p;
+    document.querySelectorAll(".ig-tab").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.prod === p)));
+    renderAll();
+  }
+
+  document.querySelectorAll(".ig-tab").forEach(b => b.addEventListener("click", () => selectProd(b.dataset.prod)));
+  ["wf","wt","we"].forEach(id => document.getElementById(id).addEventListener("input", () => { recalcWeights(); renderAll(); }));
+  document.getElementById("reset").addEventListener("click", () => {
+    document.getElementById("wf").value = 50;
+    document.getElementById("wt").value = 35;
+    document.getElementById("we").value = 15;
+    recalcWeights(); renderAll();
+  });
+
+  document.getElementById("btn-unit").addEventListener("click", e => {
+    state.showUsdT = !state.showUsdT;
+    e.target.setAttribute("aria-pressed", String(state.showUsdT));
+    e.target.textContent = state.showUsdT ? "Precios: USD/TM" : "Precios: CBOT";
+    renderAll();
+  });
+
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    const isDark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", isDark ? "light" : "dark");
+  });
+
+  document.getElementById("btn-export").addEventListener("click", () => {
+    const hdr = ["producto","codigo","fecha","wasde","campana","indice","regimen","fundamental","tecnico","estacional","su_eeuu","su_mundo","rsi_sem","precio_cbot","precio_usd_t","cot_net_mm","cot_pct_3y","curva_regimen","curva_m1_m3_pct","ac_preset","ac_velocidad","ac_perfil_sugerido"];
+    const lines = [hdr.join(",")].concat(latestByProd().map(r => {
+      const b = __META.ac_bridge[r.producto];
+      const cv = b.curve || {};
+      return [r.nombre,b.code,r.fecha,r.wasde,r.campana,r.indice,r.regimen,r.fundamental,r.tecnico,r.estacional,r.su,r.su_mundo,r.rsi_w,r.precio,b.usd_t,b.cot_net,b.cot_pct_3y,cv.regime||"",cv.spread_pct||0,"SMA"+b.ac_sma,b.ac_speed,b.perfil_sug].join(",");
+    }));
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `indice_granos_${__META.last_date}.csv`;
+    a.click();
+  });
+
+  recalcWeights();
+  renderAll();
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+})();
+</script>
+</body>
+</html>

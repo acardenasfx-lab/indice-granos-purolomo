@@ -1,0 +1,39 @@
+name: Actualizar Índice Compuesto de Granos
+
+on:
+  schedule:
+    # Todos los viernes a las 21:30 UTC (tras cierre CBOT y publicación CFTC COT)
+    - cron: "30 21 * * 5"
+    # Días de publicación WASDE (días 9, 10, 11 y 12 de cada mes a las 18:15 UTC)
+    - cron: "15 18 9-12 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ejecutar pipeline (CBOT + USDA WASDE XML + CFTC COT + Curva)
+        run: python3 scripts/update_indice_granos.py
+
+      - name: Guardar cambios si hubo datos nuevos
+        run: |
+          git config user.name "UIM Purolomo Bot"
+          git config user.email "uim-bot@purolomo.local"
+          git add dist/index.html data/
+          if git diff --cached --quiet; then
+            echo "Sin cambios nuevos hoy."
+          else
+            git commit -m "chore: actualización automática índice granos ($(date -u +%Y-%m-%d))"
+            git push
+          fi
