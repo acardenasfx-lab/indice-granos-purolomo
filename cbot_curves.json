@@ -6,8 +6,8 @@
         "sym": "ZCH27",
         "label": "Mar '27",
         "ym": "2027-03",
-        "price": 454.0,
-        "usd_t": 178.7,
+        "price": 453.75,
+        "usd_t": 178.6,
         "vs_m1_pct": 0.0
       },
       {
@@ -16,7 +16,7 @@
         "ym": "2027-05",
         "price": 463.25,
         "usd_t": 182.4,
-        "vs_m1_pct": 2.04
+        "vs_m1_pct": 2.09
       },
       {
         "sym": "ZCN27",
@@ -24,15 +24,15 @@
         "ym": "2027-07",
         "price": 471.0,
         "usd_t": 185.4,
-        "vs_m1_pct": 3.74
+        "vs_m1_pct": 3.8
       },
       {
         "sym": "ZCU27",
         "label": "Sep '27",
         "ym": "2027-09",
-        "price": 469.0,
-        "usd_t": 184.6,
-        "vs_m1_pct": 3.3
+        "price": 468.75,
+        "usd_t": 184.5,
+        "vs_m1_pct": 3.31
       },
       {
         "sym": "ZCZ27",
@@ -40,14 +40,14 @@
         "ym": "2027-12",
         "price": 483.75,
         "usd_t": 190.4,
-        "vs_m1_pct": 6.55
+        "vs_m1_pct": 6.61
       }
     ],
     "m1_lbl": "Mar '27",
     "m3_lbl": "Jul '27",
-    "spread_pts": -17.0,
-    "spread_pct": -3.74,
-    "spread_usd_t": -6.7,
+    "spread_pts": -17.25,
+    "spread_pct": -3.8,
+    "spread_usd_t": -6.8,
     "regime": "Carry",
     "note": "Contango normal: oferta f\u00edsica holgada",
     "cls": "ig-pos"
@@ -59,32 +59,32 @@
         "sym": "ZSF27",
         "label": "Ene '27",
         "ym": "2027-01",
-        "price": 1273.25,
-        "usd_t": 467.8,
+        "price": 1273.5,
+        "usd_t": 467.9,
         "vs_m1_pct": 0.0
       },
       {
         "sym": "ZSH27",
         "label": "Mar '27",
         "ym": "2027-03",
-        "price": 1269.25,
-        "usd_t": 466.4,
-        "vs_m1_pct": -0.31
+        "price": 1269.75,
+        "usd_t": 466.6,
+        "vs_m1_pct": -0.29
       },
       {
         "sym": "ZSK27",
         "label": "May '27",
         "ym": "2027-05",
-        "price": 1272.5,
-        "usd_t": 467.6,
+        "price": 1272.75,
+        "usd_t": 467.7,
         "vs_m1_pct": -0.06
       },
       {
         "sym": "ZSN27",
         "label": "Jul '27",
         "ym": "2027-07",
-        "price": 1273.75,
-        "usd_t": 468.0,
+        "price": 1274.0,
+        "usd_t": 468.1,
         "vs_m1_pct": 0.04
       },
       {
@@ -93,7 +93,7 @@
         "ym": "2027-08",
         "price": 1251.25,
         "usd_t": 459.8,
-        "vs_m1_pct": -1.73
+        "vs_m1_pct": -1.75
       }
     ],
     "m1_lbl": "Ene '27",
@@ -112,17 +112,17 @@
         "sym": "ZMF27",
         "label": "Ene '27",
         "ym": "2027-01",
-        "price": 352.5,
-        "usd_t": 388.6,
+        "price": 352.7,
+        "usd_t": 388.8,
         "vs_m1_pct": 0.0
       },
       {
         "sym": "ZMH27",
         "label": "Mar '27",
         "ym": "2027-03",
-        "price": 351.9,
-        "usd_t": 387.9,
-        "vs_m1_pct": -0.17
+        "price": 352.0,
+        "usd_t": 388.0,
+        "vs_m1_pct": -0.2
       },
       {
         "sym": "ZMK27",
@@ -130,30 +130,30 @@
         "ym": "2027-05",
         "price": 352.8,
         "usd_t": 388.9,
-        "vs_m1_pct": 0.09
+        "vs_m1_pct": 0.03
       },
       {
         "sym": "ZMN27",
         "label": "Jul '27",
         "ym": "2027-07",
-        "price": 354.6,
-        "usd_t": 390.9,
-        "vs_m1_pct": 0.6
+        "price": 354.7,
+        "usd_t": 391.0,
+        "vs_m1_pct": 0.57
       },
       {
         "sym": "ZMQ27",
         "label": "Ago '27",
         "ym": "2027-08",
-        "price": 351.4,
-        "usd_t": 387.4,
-        "vs_m1_pct": -0.31
+        "price": 351.7,
+        "usd_t": 387.7,
+        "vs_m1_pct": -0.28
       }
     ],
     "m1_lbl": "Ene '27",
     "m3_lbl": "May '27",
-    "spread_pts": -0.3,
-    "spread_pct": -0.09,
-    "spread_usd_t": -0.3,
+    "spread_pts": -0.1,
+    "spread_pct": -0.03,
+    "spread_usd_t": -0.1,
     "regime": "Plana",
     "note": "Curva plana / transici\u00f3n f\u00edsica",
     "cls": "ig-warn"
@@ -165,8 +165,8 @@
         "sym": "ZLF27",
         "label": "Ene '27",
         "ym": "2027-01",
-        "price": 58.38,
-        "usd_t": 1287.1,
+        "price": 58.39,
+        "usd_t": 1287.3,
         "vs_m1_pct": 0.0
       },
       {
@@ -175,15 +175,15 @@
         "ym": "2027-03",
         "price": 58.81,
         "usd_t": 1296.5,
-        "vs_m1_pct": 0.74
+        "vs_m1_pct": 0.72
       },
       {
         "sym": "ZLK27",
         "label": "May '27",
         "ym": "2027-05",
-        "price": 59.28,
-        "usd_t": 1306.9,
-        "vs_m1_pct": 1.54
+        "price": 59.3,
+        "usd_t": 1307.3,
+        "vs_m1_pct": 1.56
       },
       {
         "sym": "ZLN27",
@@ -191,22 +191,22 @@
         "ym": "2027-07",
         "price": 59.59,
         "usd_t": 1313.7,
-        "vs_m1_pct": 2.07
+        "vs_m1_pct": 2.06
       },
       {
         "sym": "ZLQ27",
         "label": "Ago '27",
         "ym": "2027-08",
-        "price": 59.42,
-        "usd_t": 1310.0,
-        "vs_m1_pct": 1.78
+        "price": 59.46,
+        "usd_t": 1310.9,
+        "vs_m1_pct": 1.83
       }
     ],
     "m1_lbl": "Ene '27",
     "m3_lbl": "May '27",
-    "spread_pts": -0.9,
-    "spread_pct": -1.54,
-    "spread_usd_t": -19.8,
+    "spread_pts": -0.91,
+    "spread_pct": -1.56,
+    "spread_usd_t": -20.1,
     "regime": "Carry",
     "note": "Contango normal: oferta f\u00edsica holgada",
     "cls": "ig-pos"
@@ -218,41 +218,41 @@
         "sym": "ZWH27",
         "label": "Mar '27",
         "ym": "2027-03",
-        "price": 574.25,
-        "usd_t": 211.0,
+        "price": 574.75,
+        "usd_t": 211.2,
         "vs_m1_pct": 0.0
       },
       {
         "sym": "ZWK27",
         "label": "May '27",
         "ym": "2027-05",
-        "price": 582.0,
-        "usd_t": 213.8,
-        "vs_m1_pct": 1.35
+        "price": 582.25,
+        "usd_t": 213.9,
+        "vs_m1_pct": 1.3
       },
       {
         "sym": "ZWN27",
         "label": "Jul '27",
         "ym": "2027-07",
-        "price": 589.25,
-        "usd_t": 216.5,
+        "price": 589.75,
+        "usd_t": 216.7,
         "vs_m1_pct": 2.61
       },
       {
         "sym": "ZWU27",
         "label": "Sep '27",
         "ym": "2027-09",
-        "price": 602.75,
-        "usd_t": 221.5,
+        "price": 603.25,
+        "usd_t": 221.7,
         "vs_m1_pct": 4.96
       },
       {
         "sym": "ZWZ27",
         "label": "Dic '27",
         "ym": "2027-12",
-        "price": 621.75,
-        "usd_t": 228.5,
-        "vs_m1_pct": 8.27
+        "price": 622.25,
+        "usd_t": 228.6,
+        "vs_m1_pct": 8.26
       }
     ],
     "m1_lbl": "Mar '27",
