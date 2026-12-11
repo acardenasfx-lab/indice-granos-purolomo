@@ -1,119 +1,119 @@
 {
   "maiz": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "contracts": [
       {
         "sym": "ZCH27",
         "label": "Mar '27",
         "ym": "2027-03",
-        "price": 445.75,
-        "usd_t": 175.5,
+        "price": 444.5,
+        "usd_t": 175.0,
         "vs_m1_pct": 0.0
       },
       {
         "sym": "ZCK27",
         "label": "May '27",
         "ym": "2027-05",
-        "price": 455.75,
-        "usd_t": 179.4,
-        "vs_m1_pct": 2.24
+        "price": 454.0,
+        "usd_t": 178.7,
+        "vs_m1_pct": 2.14
       },
       {
         "sym": "ZCN27",
         "label": "Jul '27",
         "ym": "2027-07",
-        "price": 463.5,
-        "usd_t": 182.5,
-        "vs_m1_pct": 3.98
+        "price": 461.75,
+        "usd_t": 181.8,
+        "vs_m1_pct": 3.88
       },
       {
         "sym": "ZCU27",
         "label": "Sep '27",
         "ym": "2027-09",
-        "price": 464.0,
-        "usd_t": 182.7,
-        "vs_m1_pct": 4.09
+        "price": 461.5,
+        "usd_t": 181.7,
+        "vs_m1_pct": 3.82
       },
       {
         "sym": "ZCZ27",
         "label": "Dic '27",
         "ym": "2027-12",
-        "price": 479.25,
-        "usd_t": 188.7,
-        "vs_m1_pct": 7.52
+        "price": 477.0,
+        "usd_t": 187.8,
+        "vs_m1_pct": 7.31
       }
     ],
     "m1_lbl": "Mar '27",
     "m3_lbl": "Jul '27",
-    "spread_pts": -17.75,
-    "spread_pct": -3.98,
-    "spread_usd_t": -7.0,
+    "spread_pts": -17.25,
+    "spread_pct": -3.88,
+    "spread_usd_t": -6.8,
     "regime": "Carry",
     "note": "Contango normal: oferta f\u00edsica holgada",
     "cls": "ig-pos"
   },
   "soya": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "contracts": [
       {
         "sym": "ZSF27",
         "label": "Ene '27",
         "ym": "2027-01",
-        "price": 1271.75,
-        "usd_t": 467.3,
+        "price": 1264.75,
+        "usd_t": 464.7,
         "vs_m1_pct": 0.0
       },
       {
         "sym": "ZSH27",
         "label": "Mar '27",
         "ym": "2027-03",
-        "price": 1268.5,
-        "usd_t": 466.1,
-        "vs_m1_pct": -0.26
+        "price": 1261.75,
+        "usd_t": 463.6,
+        "vs_m1_pct": -0.24
       },
       {
         "sym": "ZSK27",
         "label": "May '27",
         "ym": "2027-05",
-        "price": 1271.0,
-        "usd_t": 467.0,
-        "vs_m1_pct": -0.06
+        "price": 1263.25,
+        "usd_t": 464.2,
+        "vs_m1_pct": -0.12
       },
       {
         "sym": "ZSN27",
         "label": "Jul '27",
         "ym": "2027-07",
-        "price": 1271.75,
-        "usd_t": 467.3,
-        "vs_m1_pct": 0.0
+        "price": 1263.5,
+        "usd_t": 464.3,
+        "vs_m1_pct": -0.1
       },
       {
         "sym": "ZSQ27",
         "label": "Ago '27",
         "ym": "2027-08",
-        "price": 1248.25,
-        "usd_t": 458.7,
-        "vs_m1_pct": -1.85
+        "price": 1241.0,
+        "usd_t": 456.0,
+        "vs_m1_pct": -1.88
       }
     ],
     "m1_lbl": "Ene '27",
     "m3_lbl": "May '27",
-    "spread_pts": 0.75,
-    "spread_pct": 0.06,
-    "spread_usd_t": 0.3,
+    "spread_pts": 1.5,
+    "spread_pct": 0.12,
+    "spread_usd_t": 0.6,
     "regime": "Plana",
     "note": "Curva plana / transici\u00f3n f\u00edsica",
     "cls": "ig-warn"
   },
   "harina": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "contracts": [
       {
         "sym": "ZMF27",
         "label": "Ene '27",
         "ym": "2027-01",
-        "price": 343.2,
-        "usd_t": 378.3,
+        "price": 343.3,
+        "usd_t": 378.4,
         "vs_m1_pct": 0.0
       },
       {
@@ -122,143 +122,143 @@
         "ym": "2027-03",
         "price": 342.5,
         "usd_t": 377.5,
-        "vs_m1_pct": -0.2
+        "vs_m1_pct": -0.23
       },
       {
         "sym": "ZMK27",
         "label": "May '27",
         "ym": "2027-05",
-        "price": 344.0,
-        "usd_t": 379.2,
-        "vs_m1_pct": 0.23
+        "price": 343.8,
+        "usd_t": 379.0,
+        "vs_m1_pct": 0.15
       },
       {
         "sym": "ZMN27",
         "label": "Jul '27",
         "ym": "2027-07",
-        "price": 346.6,
-        "usd_t": 382.1,
-        "vs_m1_pct": 0.99
+        "price": 346.0,
+        "usd_t": 381.4,
+        "vs_m1_pct": 0.79
       },
       {
         "sym": "ZMQ27",
         "label": "Ago '27",
         "ym": "2027-08",
-        "price": 343.7,
-        "usd_t": 378.9,
-        "vs_m1_pct": 0.15
+        "price": 343.3,
+        "usd_t": 378.4,
+        "vs_m1_pct": 0.0
       }
     ],
     "m1_lbl": "Ene '27",
     "m3_lbl": "May '27",
-    "spread_pts": -0.8,
-    "spread_pct": -0.23,
-    "spread_usd_t": -0.9,
+    "spread_pts": -0.5,
+    "spread_pct": -0.15,
+    "spread_usd_t": -0.6,
     "regime": "Plana",
     "note": "Curva plana / transici\u00f3n f\u00edsica",
     "cls": "ig-warn"
   },
   "aceite": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "contracts": [
       {
         "sym": "ZLF27",
         "label": "Ene '27",
         "ym": "2027-01",
-        "price": 58.32,
-        "usd_t": 1285.7,
+        "price": 56.7,
+        "usd_t": 1250.0,
         "vs_m1_pct": 0.0
       },
       {
         "sym": "ZLH27",
         "label": "Mar '27",
         "ym": "2027-03",
-        "price": 58.86,
-        "usd_t": 1297.6,
-        "vs_m1_pct": 0.93
+        "price": 57.22,
+        "usd_t": 1261.5,
+        "vs_m1_pct": 0.92
       },
       {
         "sym": "ZLK27",
         "label": "May '27",
         "ym": "2027-05",
-        "price": 59.39,
-        "usd_t": 1309.3,
-        "vs_m1_pct": 1.83
+        "price": 57.77,
+        "usd_t": 1273.6,
+        "vs_m1_pct": 1.89
       },
       {
         "sym": "ZLN27",
         "label": "Jul '27",
         "ym": "2027-07",
-        "price": 59.75,
-        "usd_t": 1317.3,
-        "vs_m1_pct": 2.45
+        "price": 58.1,
+        "usd_t": 1280.9,
+        "vs_m1_pct": 2.47
       },
       {
         "sym": "ZLQ27",
         "label": "Ago '27",
         "ym": "2027-08",
-        "price": 59.55,
-        "usd_t": 1312.9,
-        "vs_m1_pct": 2.11
+        "price": 57.94,
+        "usd_t": 1277.4,
+        "vs_m1_pct": 2.19
       }
     ],
     "m1_lbl": "Ene '27",
     "m3_lbl": "May '27",
     "spread_pts": -1.07,
-    "spread_pct": -1.83,
+    "spread_pct": -1.89,
     "spread_usd_t": -23.6,
     "regime": "Carry",
     "note": "Contango normal: oferta f\u00edsica holgada",
     "cls": "ig-pos"
   },
   "trigo": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "contracts": [
       {
         "sym": "ZWH27",
         "label": "Mar '27",
         "ym": "2027-03",
-        "price": 566.25,
-        "usd_t": 208.1,
+        "price": 560.0,
+        "usd_t": 205.8,
         "vs_m1_pct": 0.0
       },
       {
         "sym": "ZWK27",
         "label": "May '27",
         "ym": "2027-05",
-        "price": 574.5,
-        "usd_t": 211.1,
-        "vs_m1_pct": 1.46
+        "price": 568.25,
+        "usd_t": 208.8,
+        "vs_m1_pct": 1.47
       },
       {
         "sym": "ZWN27",
         "label": "Jul '27",
         "ym": "2027-07",
-        "price": 583.5,
-        "usd_t": 214.4,
-        "vs_m1_pct": 3.05
+        "price": 577.25,
+        "usd_t": 212.1,
+        "vs_m1_pct": 3.08
       },
       {
         "sym": "ZWU27",
         "label": "Sep '27",
         "ym": "2027-09",
-        "price": 597.5,
-        "usd_t": 219.5,
-        "vs_m1_pct": 5.52
+        "price": 591.5,
+        "usd_t": 217.3,
+        "vs_m1_pct": 5.62
       },
       {
         "sym": "ZWZ27",
         "label": "Dic '27",
         "ym": "2027-12",
-        "price": 617.5,
-        "usd_t": 226.9,
-        "vs_m1_pct": 9.05
+        "price": 611.5,
+        "usd_t": 224.7,
+        "vs_m1_pct": 9.2
       }
     ],
     "m1_lbl": "Mar '27",
     "m3_lbl": "Jul '27",
     "spread_pts": -17.25,
-    "spread_pct": -3.05,
+    "spread_pct": -3.08,
     "spread_usd_t": -6.3,
     "regime": "Carry",
     "note": "Contango normal: oferta f\u00edsica holgada",
